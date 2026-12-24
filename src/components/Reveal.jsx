@@ -1,21 +1,46 @@
-import { useEffect, useRef } from 'react'
+import { motion } from 'framer-motion'
 
-// The content remains visible if motion is unavailable or reduced motion is enabled.
-export default function Reveal({ children, className = '', as = 'div' }) {
-  const element = useRef(null)
-  useEffect(() => {
-    const target = element.current
-    if (!target || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        target.classList.add('reveal-in')
-        observer.disconnect()
-      }
-    }, { threshold: 0.12 })
-    observer.observe(target)
-    return () => observer.disconnect()
-  }, [])
-  return as === 'article'
-    ? <article ref={element} className={className}>{children}</article>
-    : <div ref={element} className={className}>{children}</div>
+function Reveal({
+  as = 'div',
+  children,
+  className = '',
+  delay = 0,
+  once = true,
+  ...props
+}) {
+  // Map custom element names to Framer Motion tags
+  const MotionComponent = motion[as] || motion.div
+
+  // Check if system prefers reduced motion
+  const prefersReduced = typeof window !== 'undefined' 
+    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches 
+    : false
+
+  if (prefersReduced) {
+    const CustomTag = as
+    return (
+      <CustomTag className={className} {...props}>
+        {children}
+      </CustomTag>
+    )
+  }
+
+  return (
+    <MotionComponent
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: once, margin: "-12% 0px -12% 0px" }}
+      transition={{
+        duration: 0.6,
+        delay: delay / 1000,
+        ease: [0.215, 0.61, 0.355, 1.0] // EaseOutCubic
+      }}
+      className={className}
+      {...props}
+    >
+      {children}
+    </MotionComponent>
+  )
 }
+
+export default Reveal
