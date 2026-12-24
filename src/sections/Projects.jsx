@@ -1,69 +1,27 @@
 import { useState } from 'react'
-import { Container } from 'react-bootstrap'
-import { motion, AnimatePresence } from 'framer-motion'
-import Reveal from '../components/Reveal.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
-import { projects } from '../data/portfolio.js'
-import styles from './Projects.module.css'
+import Reveal from '../components/Reveal.jsx'
+import { projects } from '../data/projects.js'
 
-function Projects() {
-  const [filter, setFilter] = useState('all')
+const categories = ['All', ...new Set(projects.map(project => project.category))]
 
-  const filterCategories = [
-    { label: 'All Projects', value: 'all' },
-    { label: 'MERN & Full Stack', value: 'mern' },
-    { label: 'Web Portals & CMS', value: 'web' },
-    { label: 'Frontend & UI', value: 'frontend' },
-  ]
-
-  const filteredProjects = filter === 'all'
-    ? projects
-    : projects.filter(p => p.category === filter)
-
+export default function Projects() {
+  const [filter, setFilter] = useState('All')
+  const visible = filter === 'All' ? projects : projects.filter(project => project.category === filter)
   return (
-    <section id="projects" className={styles.projectsSection}>
-      <Container>
-        <Reveal className={styles.heading}>
-          <span className={styles.eyebrow}>PROJECT SHOWCASE</span>
-          <h2 className={styles.title}>Featured Projects & Applications</h2>
-          <p className={styles.subtitle}>
-            Explore full-stack MERN web apps, responsive dashboards, e-commerce platforms, and custom business solutions.
-          </p>
+    <section id="projects" className="section section-work">
+      <div className="container">
+        <Reveal className="section-heading">
+          <div><p className="section-label">Portfolio</p><h2>Selected work.</h2></div>
+          <p>Public websites, React projects and full-stack practice. Links are included where a project is publicly accessible.</p>
         </Reveal>
-
-        {/* Filter buttons */}
-        <Reveal delay={100} className={styles.filterWrapper}>
-          {filterCategories.map((cat) => (
-            <button
-              key={cat.value}
-              onClick={() => setFilter(cat.value)}
-              className={`${styles.filterBtn} ${filter === cat.value ? styles.activeFilter : ''}`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </Reveal>
-
-        {/* Responsive Grid layout */}
-        <div className={styles.projectsGrid}>
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
-              <motion.div
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.3 }}
-                key={project.title}
-              >
-                <ProjectCard project={project} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
+        <div className="filters" aria-label="Filter projects">
+          {categories.map(category => <button key={category} type="button" aria-pressed={filter === category} onClick={() => setFilter(category)}>{category}</button>)}
         </div>
-      </Container>
+        <div className="project-grid" key={filter}>
+          {visible.map(project => <ProjectCard key={project.id} project={project} />)}
+        </div>
+      </div>
     </section>
   )
 }
-
-export default Projects
