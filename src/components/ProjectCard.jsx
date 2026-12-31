@@ -21,7 +21,13 @@ function ProjectCard({ project }) {
       <div className={styles.imageWrapper}>
         <div className={styles.placeholderImage}></div>
         <div className={styles.cardGlowOverlay}></div>
-        {project.boardPreview ? (
+        {project.schedule ? (
+          <div className={styles.board} aria-hidden="true">
+            {['Marina', 'Grove', 'Coral'].map((room, i) => (
+              <div key={room}><strong>{room}</strong><span>{i===1?'Booked':'09:00'}</span><span>{i===0?'Booked':'10:00'}</span></div>
+            ))}
+          </div>
+        ) : project.boardPreview ? (
           <div className={styles.board} aria-hidden="true">
             {['To do', 'In progress', 'Done'].map((label, i) => (
               <div key={label}>

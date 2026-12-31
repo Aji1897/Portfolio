@@ -175,6 +175,15 @@ export const skillCategories = [
 
 export const projects = [
   {
+    title: 'SlotStudio | Meeting Room Booking',
+    category: 'mern',
+    badge: 'Interactive Demo',
+    schedule: true,
+    description: 'Find a room by capacity, reserve a time and export a calendar invite. MongoDB prevents double bookings when two visitors choose the same slot.',
+    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'iCalendar'],
+    links: [{ label: 'Live Demo', href: 'https://slotstudio-ajith.vercel.app/' }],
+  },
+  {
     title: 'TaskFlow | Project Management',
     category: 'mern',
     badge: 'Interactive Demo',
