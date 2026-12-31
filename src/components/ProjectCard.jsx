@@ -21,7 +21,17 @@ function ProjectCard({ project }) {
       <div className={styles.imageWrapper}>
         <div className={styles.placeholderImage}></div>
         <div className={styles.cardGlowOverlay}></div>
-        <FolderGit2 className={styles.cardIcon} size={40} />
+        {project.boardPreview ? (
+          <div className={styles.board} aria-hidden="true">
+            {['To do', 'In progress', 'Done'].map((label, i) => (
+              <div key={label}>
+                <strong>{label}</strong>
+                <span>{['Wireframes', 'Navigation', 'Brief'][i]}</span>
+                <span>{['Copy review', 'Mobile UI', 'Research'][i]}</span>
+              </div>
+            ))}
+          </div>
+        ) : <FolderGit2 className={styles.cardIcon} size={40} />}
         {project.badge && (
           <span className="position-absolute top-0 end-0 m-3 px-2 py-1 rounded-2 text-xs font-semibold" style={{
             fontSize: '0.72rem',

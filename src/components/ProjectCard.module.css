@@ -135,3 +135,27 @@
   color: var(--primary-color);
   transform: translateX(2px);
 }
+
+.board {
+  position: absolute;
+  inset: 55px 6% auto;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  font-size: clamp(10px, 0.85vw, 12px);
+  color: #dbeafe;
+}
+.board > div {
+  border-top: 3px solid #fbbf24;
+  padding-top: 5px;
+}
+.board > div:nth-child(2) { border-color: #60a5fa; }
+.board > div:last-child { border-color: #2dd4bf; }
+.board span {
+  display: block;
+  background: #223450;
+  padding: 5px;
+  margin-top: 5px;
+  border-radius: 5px;
+}

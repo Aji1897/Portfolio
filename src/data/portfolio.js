@@ -175,6 +175,15 @@ export const skillCategories = [
 
 export const projects = [
   {
+    title: 'TaskFlow | Project Management',
+    category: 'mern',
+    badge: 'Interactive Demo',
+    boardPreview: true,
+    description: 'Plan milestones, move tasks across a Kanban board and track hours. Try three team roles in a private demo workspace with sample projects.',
+    tech: ['React', 'Redux Toolkit', 'Node.js', 'Express', 'MongoDB', 'JWT'],
+    links: [{ label: 'Live Demo', href: 'https://taskflow-ajith.vercel.app/' }],
+  },
+  {
     title: 'MERN Stack E-Commerce Platform',
     category: 'mern',
     badge: 'Full Stack MERN',
